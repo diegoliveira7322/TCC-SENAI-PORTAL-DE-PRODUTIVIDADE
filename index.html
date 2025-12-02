@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Produtividade – TCC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- BANNER SUPERIOR -->
+    <header class="top-banner">
+        <h1 id="pageTitle">Portal de Produtividade</h1>
+    </header>
+
+    <main class="dashboard">
+        <!-- SIDEBAR DUPLA -->
+        <aside class="sidebar">
+            <section class="sidebar-box">
+                <ul class="menu-list">
+                    <li data-page="dashboard" class="active">
+                        <span class="icon">📊</span> Dashboard
+                    </li>
+                    <li data-page="calendar">
+                        <span class="icon">📅</span> Calendário Pessoal
+                    </li>
+                    <li data-page="weekly">
+                        <span class="icon">🔄</span> Rotinas Semanais
+                    </li>
+                    <li><span class="icon">📝</span> Notas</li>
+                </ul>
+            </section>
+            <section class="sidebar-box">
+                <ul class="menu-list">
+                    <li><span class="icon">⚙️</span> Configurações</li>
+                    <li><span class="icon">🔔</span> Notificações</li>
+                </ul>
+            </section>
+        </aside>
+
+        <!-- ÁREAS DINÂMICAS -->
+        <section class="content">
+            <!-- ÁREA 1: DASHBOARD (original) -->
+            <div id="dashboardArea" class="page-area active">
+                <article class="card tasks-card">
+                    <h2>Tasks</h2>
+                    <form id="taskForm" class="task-form">
+                        <input type="text" id="taskTitle" placeholder="Escrever task" required>
+                        <input type="text" id="taskTopic" placeholder="Escrever tópico principal" required>
+                        <input type="text" id="taskTheme" placeholder="Escrever tema" required>
+                        <button type="submit">Adicionar task</button>
+                    </form>
+                    <ul id="taskList" class="task-list"></ul>
+                </article>
+
+                <article class="card goals-card">
+                    <h2>Principais metas em 30 dias</h2>
+                    <button id="addGoalBtn" class="add-goal-btn">+ Nova Meta</button>
+                    <div id="goalsContainer" class="goals-wrap"></div>
+                </article>
+            </div>
+
+            <!-- ÁREA 2: CALENDÁRIO PESSOAL -->
+            <div id="calendarArea" class="page-area">
+                <article class="card calendar-card">
+                    <h2>Calendário – Pessoal (linkado com menu)</h2>
+                    <div class="calendar-nav">
+                        <button id="prevMonth">‹</button>
+                        <span id="monthYear"></span>
+                        <button id="nextMonth">›</button>
+                    </div>
+                    <div id="calendarGrid" class="calendar-grid"></div>
+                </article>
+            </div>
+
+            <!-- ÁREA 3: ROTINAS SEMANAIS (novo) -->
+            <div id="weeklyArea" class="page-area">
+                <article class="card weekly-card">
+                    <h2>Rotinas Semanais</h2>
+                    <div id="weeklyGrid" class="weekly-grid"></div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DE TAREFAS DO CALENDÁRIO -->
+    <div id="taskModal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modalTitle">Tarefas do dia</h3>
+            <form id="taskFormCal">
+                <input type="text" id="taskTitleCal" placeholder="Título da tarefa" required>
+                <textarea id="taskDescCal" placeholder="Descrição (opcional)" rows="3"></textarea>
+                <div class="modal-actions">
+                    <button type="submit">Salvar</button>
+                    <button type="button" id="cancelModal">Cancelar</button>
+                </div>
+            </form>
+            <ul id="dayTaskList" class="day-task-list"></ul>
+        </div>
+    </div>
+
+    <!-- MODAL DE ROTINAS -->
+    <div id="routineModal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="routineModalTitle">Adicionar rotina</h3>
+            <form id="routineForm">
+                <input type="text" id="routineName" placeholder="Nome da rotina" required>
+                <div class="modal-actions">
+                    <button type="submit">Salvar</button>
+                    <button type="button" id="cancelRoutineModal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
